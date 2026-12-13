@@ -31,6 +31,10 @@ export class Header {
     await this.page.getByTestId(`lang-${code}`).click();
   }
 
+  async openContact() {
+    await this.contact.click();
+  }
+
   async openMyFavorites() {
     await this.accountMenu.click();
     await this.myFavoritesLink.click();

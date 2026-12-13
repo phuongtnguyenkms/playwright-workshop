@@ -1,5 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 import { Header } from './components/header';
+import { HomePage } from './home-page';
 
 // Page object for a product page (/product/<id>).
 // Product ids change when the data is reset, so there is no goto(id): open a product
@@ -8,6 +9,9 @@ import { Header } from './components/header';
 export class ProductPage {
   readonly header: Header;
   readonly name: Locator;
+  readonly quantity: Locator;
+  readonly increaseQuantity: Locator;
+  readonly decreaseQuantity: Locator;
   readonly addToCart: Locator;
   readonly addToFavourites: Locator;
   readonly toast: Locator;
@@ -15,14 +19,26 @@ export class ProductPage {
   constructor(private readonly page: Page) {
     this.header = new Header(page);
     this.name = page.getByTestId('product-name');
+    this.quantity = page.getByRole('spinbutton');
+    this.increaseQuantity = page.getByRole('button', { name: /increase quantity/i });
+    this.decreaseQuantity = page.getByRole('button', { name: /decrease quantity/i });
     this.addToCart = page.getByTestId('add-to-cart');
     this.addToFavourites = page.getByTestId('add-to-favorites');
     this.toast = page.getByRole('alert');
   }
 
+  toastWithText(text: string): Locator {
+    return this.toast.filter({ hasText: text });
+  }
+
   async openFromHomePage(productName: string) {
-    await this.page.goto('/');
-    await this.page.getByRole('link', { name: productName }).click();
+    const homePage = new HomePage(this.page);
+    await homePage.goto();
+    await homePage.openProduct(productName);
+  }
+
+  async setQuantity(quantity: number) {
+    await this.quantity.fill(String(quantity));
   }
 
   async addProductToCart() {

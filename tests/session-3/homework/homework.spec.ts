@@ -49,11 +49,11 @@ test.describe('Session 3 homework · favourites', () => {
 
     await productPage.openFromHomePage(THOR);
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product added to your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product added to your favorites list.')).toBeVisible();
 
     await productPage.openFromHomePage(PLIERS);
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product added to your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product added to your favorites list.')).toBeVisible();
 
     await productPage.header.openMyFavorites();
     await expect(favoritesPage.cards).toHaveCount(2);
@@ -67,10 +67,10 @@ test.describe('Session 3 homework · favourites', () => {
 
     await productPage.openFromHomePage(THOR);
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product added to your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product added to your favorites list.')).toBeVisible();
     await productPage.openFromHomePage(PLIERS);
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product added to your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product added to your favorites list.')).toBeVisible();
 
     await productPage.header.openMyFavorites();
     await expect(favoritesPage.cards).toHaveCount(2);
@@ -90,10 +90,10 @@ test.describe('Session 3 homework · favourites', () => {
 
     await productPage.openFromHomePage(THOR);
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product added to your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product added to your favorites list.')).toBeVisible();
 
     await productPage.addProductToFavourites();
-    await expect(productPage.toast.filter({ hasText: 'Product already in your favorites list.' })).toBeVisible();
+    await expect(productPage.toastWithText('Product already in your favorites list.')).toBeVisible();
 
     await productPage.header.openMyFavorites();
     await expect(favoritesPage.cards).toHaveCount(1);
