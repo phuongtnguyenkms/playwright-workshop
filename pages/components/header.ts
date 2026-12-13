@@ -26,6 +26,10 @@ export class Header {
     this.myFavoritesLink = page.getByTestId('nav-my-favorites');
   }
 
+  menuLink(name: string): Locator {
+    return this.page.getByRole('link', { name, exact: true });
+  }
+
   async switchLanguage(code: string) {
     await this.languageButton.click();
     await this.page.getByTestId(`lang-${code}`).click();

@@ -9,6 +9,7 @@ import { HomePage } from './home-page';
 export class ProductPage {
   readonly header: Header;
   readonly name: Locator;
+  readonly unitPrice: Locator;
   readonly quantity: Locator;
   readonly increaseQuantity: Locator;
   readonly decreaseQuantity: Locator;
@@ -19,12 +20,17 @@ export class ProductPage {
   constructor(private readonly page: Page) {
     this.header = new Header(page);
     this.name = page.getByTestId('product-name');
+    this.unitPrice = page.getByTestId('unit-price');
     this.quantity = page.getByRole('spinbutton');
     this.increaseQuantity = page.getByRole('button', { name: /increase quantity/i });
     this.decreaseQuantity = page.getByRole('button', { name: /decrease quantity/i });
     this.addToCart = page.getByTestId('add-to-cart');
     this.addToFavourites = page.getByTestId('add-to-favorites');
     this.toast = page.getByRole('alert');
+  }
+
+  heading(productName: string): Locator {
+    return this.page.getByRole('heading', { name: productName, exact: true, level: 1 });
   }
 
   toastWithText(text: string): Locator {

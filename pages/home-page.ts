@@ -5,6 +5,7 @@ import { Header } from './components/header';
 export class HomePage {
   readonly header: Header;
   readonly products: Locator;
+  readonly productNames: Locator;
   readonly productPrices: Locator;
   readonly searchBox: Locator;
   readonly searchButton: Locator;
@@ -16,6 +17,7 @@ export class HomePage {
   constructor(private readonly page: Page) {
     this.header = new Header(page);
     this.products = page.getByRole('heading', { level: 5 });
+    this.productNames = page.getByTestId('product-name');
     this.productPrices = page.getByTestId('product-price');
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.searchButton = page.getByRole('button', { name: 'Search', exact: true });
@@ -53,8 +55,9 @@ export class HomePage {
     await this.searchButton.click();
   }
 
+  // Exact heading match: "Claw Hammer" must not also match "Claw Hammer with Shock Reduction Grip".
   async openProduct(name: string) {
-    await this.productCard(name).click();
+    await this.page.getByRole('heading', { name, exact: true, level: 5 }).click();
   }
 
   async setMaximumPriceToTop() {

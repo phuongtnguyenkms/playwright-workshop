@@ -5,6 +5,7 @@ import { Header } from './components/header';
 export class CartPage {
   readonly header: Header;
   readonly toast: Locator;
+  readonly productTitles: Locator;
   readonly total: Locator;
   readonly emptyMessage: Locator;
   readonly proceedToCheckout: Locator;
@@ -12,6 +13,7 @@ export class CartPage {
   constructor(private readonly page: Page) {
     this.header = new Header(page);
     this.toast = page.getByRole('alert');
+    this.productTitles = page.getByTestId('product-title');
     this.total = page.getByTestId('cart-total');
     this.emptyMessage = page.getByText('The cart is empty. Nothing to display.');
     this.proceedToCheckout = page.getByRole('button', { name: 'Proceed to checkout' });
