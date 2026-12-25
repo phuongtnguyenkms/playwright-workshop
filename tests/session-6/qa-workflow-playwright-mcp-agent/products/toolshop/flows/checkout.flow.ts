@@ -150,6 +150,22 @@ export class CheckoutFlow {
     await this.proceedToPayment();
   }
 
+  /**
+   * As reachPaymentAsGuest, but signs in as `customer` on step 2 (the profile pre-fills the address).
+   * Returns the billing street, which the invoice lists.
+   */
+  async reachPaymentAsCustomer(product: Product, customer: Customer): Promise<string> {
+    await this.addToCart(product, 1, 1);
+    await this.openCart();
+    await this.proceedFromCart();
+    await this.signInOnStep2(customer);
+    await this.proceedAsCustomerToBilling();
+    await this.fillBillingAddress({ prefilled: true });
+    const street = await this.ui.billingAddressPage.elements.streetInput().inputValue();
+    await this.proceedToPayment();
+    return street;
+  }
+
   // ------------------------------------------------------------ step 4: payment and order (AC5, AC6)
 
   async fillCreditCard(overrides?: Partial<CreditCard>): Promise<void> {
